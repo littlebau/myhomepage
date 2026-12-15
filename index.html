@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BBLB 入口看板</title>
 <meta name="description" content="我們家的網站都在這裡，一個入口進來就好。">
+<link rel="icon" href="assets/icon.webp">
+<link rel="apple-touch-icon" href="assets/icon.webp">
+<meta name="apple-mobile-web-app-title" content="BBLB">
+<meta name="theme-color" content="#f7f1e3">
 <style>
   :root{
     --paper:#f7f1e3; --card:#fffaf0; --ink:#4a3b2c; --muted:#8a7968;
@@ -57,6 +61,11 @@
   .desc{font-size:14px; color:var(--muted); line-height:1.6;}
   .go{position:absolute; right:16px; top:16px; font-size:18px; color:var(--muted);}
   footer{text-align:center; color:var(--muted); font-size:13px; margin-top:44px; letter-spacing:.1em;}
+  footer img{
+    width:100%; max-height:300px; object-fit:cover; display:block; margin-bottom:16px;
+    border:3px solid var(--border); border-radius:22px;
+    box-shadow:0 4px 0 rgba(107,81,56,.35);
+  }
   @media (prefers-color-scheme:dark){
     :root{--paper:#2e2620; --card:#3a3028; --ink:#f0e6d6; --muted:#b8a68e; --border:#a98a64;}
     body{background-image:radial-gradient(#3d332a 1px, transparent 1px);}
@@ -73,7 +82,10 @@
     <p class="sub">我們家的網站都在這裡，從這裡進來就好</p>
   </header>
   <main id="board"></main>
-  <footer>柴犬與小灰在門口等你回家 🐾</footer>
+  <footer>
+    <img src="assets/footer.webp" alt="柴犬與灰色虎斑貓在門廊喝下午茶">
+    柴犬與小灰在門口等你回家 🐾
+  </footer>
 </div>
 <script>
 // 以後新增網站：在對應分類的 sites 裡加一筆就好
