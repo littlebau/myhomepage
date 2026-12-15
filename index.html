@@ -18,7 +18,7 @@
      Spacing: 8pt scale — 8/16/24/32/48/64/96
      Type: 64 display / 28 section / 20 name / 15 body / 11 meta */
   :root{
-    --paper:#f7f2e7; --ink:#3d2f24; --muted:#857258; --line:#ddd0b8;
+    --paper:#f7f2e7; --ink:#3d2f24; --muted:#77644c; --line:#ddd0b8; --milktea-ink:#8a6535;
     --matcha:#7d9b6a; --sky:#6ea3ba; --milktea:#b98f5e; --sakura:#cf8f8f;
     --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px;
   }
@@ -48,7 +48,7 @@
     padding:var(--s6) 0 var(--s7); align-items:start;
   }
   .cover-text{padding-top:var(--s2);}
-  .cover-kicker{font-size:11px; letter-spacing:.42em; color:var(--milktea);
+  .cover-kicker{font-size:11px; letter-spacing:.42em; color:var(--milktea-ink);
     font-weight:700; margin-bottom:var(--s3);}
   h1{font-family:"Noto Serif TC",serif; font-weight:900;
      font-size:64px; line-height:1.18; letter-spacing:.08em;}
@@ -57,13 +57,14 @@
   .index{margin-top:var(--s5); border-top:1px solid var(--line);}
   .index a{
     display:flex; align-items:baseline; gap:var(--s2);
-    padding:10px 0; border-bottom:1px solid var(--line);
+    padding:10px 0; min-height:44px; border-bottom:1px solid var(--line);
     color:var(--ink); text-decoration:none;
   }
   .index .no{font-size:11px; letter-spacing:.2em; color:var(--muted); width:24px; flex:none;}
   .index .cat{font-family:"Noto Serif TC",serif; font-weight:700; font-size:16px; letter-spacing:.14em;}
   .index .en{margin-left:auto; font-size:11px; letter-spacing:.28em; color:var(--muted);}
-  .index a:hover .cat{color:var(--milktea);}
+  .index .cat{transition:color .2s ease;}
+  .index a:hover .cat{color:var(--milktea-ink);}
   .cover-photo img{width:100%; aspect-ratio:4/3; object-fit:cover; display:block;}
   .cover-photo figcaption{
     display:flex; justify-content:space-between; gap:var(--s2);
@@ -86,7 +87,7 @@
   a.card{display:block; text-decoration:none; color:var(--ink);}
   .card .photo{overflow:hidden;}
   .card .photo img{width:100%; aspect-ratio:3/2; object-fit:cover; display:block;
-    transition:transform .6s cubic-bezier(.22,1,.36,1);}
+    transition:transform .3s cubic-bezier(.22,1,.36,1);}
   a.card:hover .photo img{transform:scale(1.03);}
   .card .meta{
     display:flex; align-items:center; gap:var(--s1);
@@ -94,12 +95,17 @@
   }
   .card .dot{width:7px; height:7px; border-radius:50%; background:var(--accent); flex:none;}
   .card .arrow{margin-left:auto; letter-spacing:0; font-size:15px; color:var(--ink);
-    transition:transform .3s ease;}
+    transition:transform .25s ease;}
   a.card:hover .arrow{transform:translateX(4px);}
   .card .name{font-family:"Noto Serif TC",serif; font-weight:700;
     font-size:20px; letter-spacing:.06em; line-height:1.45; margin-top:var(--s1);}
-  a.card:hover .name{text-decoration:underline; text-underline-offset:5px;
-    text-decoration-color:var(--accent); text-decoration-thickness:2px;}
+  .card .name{display:inline-block;
+    background-image:linear-gradient(var(--accent),var(--accent));
+    background-repeat:no-repeat; background-position:0 100%; background-size:0% 2px;
+    transition:background-size .28s ease;}
+  a.card:hover .name, a.card:focus-visible .name{background-size:100% 2px;}
+  a.card:hover .photo img, a.card:focus-visible .photo img{transform:scale(1.03);}
+  a.card:focus-visible .arrow{transform:translateX(4px);}
   .card .desc{color:var(--muted); margin-top:4px; max-width:42ch;}
 
   /* ===== Footer ===== */
@@ -113,6 +119,59 @@
   .colophon .brand{font-family:"Noto Serif TC",serif; font-weight:900;
     color:var(--ink); letter-spacing:.42em;}
 
+
+  /* ===== Motion layer (v5): restrained, editorial ===== */
+  /* Ticker under cover */
+  .ticker{border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    overflow:hidden; padding:10px 0; -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);}
+  .ticker-track{display:flex; width:max-content; animation:ticker 46s linear infinite;}
+  .ticker:hover .ticker-track{animation-play-state:paused;}
+  .ticker span{font-size:11px; letter-spacing:.42em; color:var(--muted);
+    white-space:nowrap; padding-right:3.5em;}
+  @keyframes ticker{to{transform:translateX(-50%);}}
+
+  /* Sticky index bar (appears after cover) */
+  .sticky-index{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    background:color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    transform:translateY(-100%); transition:transform .3s ease;
+  }
+  .sticky-index.show{transform:none;}
+  .sticky-index .bar{max-width:1120px; margin:0 auto; padding:0 var(--s4);
+    display:flex; align-items:center; gap:var(--s3);}
+  .sticky-index .brand{font-family:"Noto Serif TC",serif; font-weight:900;
+    font-size:13px; letter-spacing:.42em; flex:none;}
+  .sticky-index nav{display:flex; gap:var(--s1); overflow-x:auto; scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;}
+  .sticky-index nav::-webkit-scrollbar{display:none;}
+  .sticky-index nav a{
+    display:flex; align-items:center; gap:6px; min-height:44px; padding:0 10px;
+    color:var(--muted); text-decoration:none; white-space:nowrap;
+    font-size:13px; letter-spacing:.18em; position:relative;
+    transition:color .2s ease;
+  }
+  .sticky-index nav a .no{font-size:10px; letter-spacing:.2em;}
+  .sticky-index nav a::after{content:""; position:absolute; left:10px; right:10px; bottom:8px;
+    height:2px; background:var(--milktea); transform:scaleX(0); transform-origin:left;
+    transition:transform .28s ease;}
+  .sticky-index nav a:hover{color:var(--ink);}
+  .sticky-index nav a.active{color:var(--ink); font-weight:700;}
+  .sticky-index nav a.active::after{transform:scaleX(1);}
+  section{scroll-margin-top:64px;}
+
+  /* Reveal on scroll (JS adds .reveal first, so no-JS keeps content visible) */
+  .reveal{opacity:0; transform:translateY(12px);}
+  .reveal.in{opacity:1; transform:none;
+    transition:opacity .38s ease-out, transform .38s ease-out;
+    transition-delay:var(--d,0ms);}
+
+  /* Gentle parallax frame for footer image */
+  .parallax{overflow:hidden;}
+  .parallax img{transform:scale(1.06); will-change:transform;}
+
   /* ===== Mobile ===== */
   @media (max-width:760px){
     .wrap{padding:0 20px;}
@@ -124,17 +183,29 @@
     .sec-head h2{font-size:24px;}
     footer{padding:var(--s6) 0 var(--s5);}
     footer img{aspect-ratio:4/3;}
+    .sticky-index .bar{padding:0 20px; gap:var(--s2);}
+    .sticky-index .brand{display:none;}
   }
   @media (prefers-color-scheme:dark){
-    :root{--paper:#26201a; --ink:#efe5d2; --muted:#b3a088; --line:#453a2e;}
+    :root{--paper:#26201a; --ink:#efe5d2; --muted:#b3a088; --line:#453a2e; --milktea-ink:#c8a06e;}
     ::selection{background:#4c3f2e;}
   }
   @media (prefers-reduced-motion:reduce){
-    *{transition:none !important;} html{scroll-behavior:auto;}
+    *{transition:none !important; animation:none !important;}
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1; transform:none;}
+    .parallax img{transform:none;}
+    .ticker-track{transform:none;}
   }
 </style>
 </head>
 <body>
+<div class="sticky-index" id="stickyIndex">
+  <div class="bar">
+    <span class="brand">BBLB</span>
+    <nav id="stickyNav" aria-label="分類索引"></nav>
+  </div>
+</div>
 <div class="wrap">
 
   <div class="masthead">
@@ -155,10 +226,12 @@
     </figure>
   </header>
 
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+
   <main id="board"></main>
 
   <footer>
-    <img src="assets/footer.webp" alt="柴犬與灰色虎斑貓在門廊喝下午茶">
+    <div class="parallax"><img id="footerImg" src="assets/footer.webp" alt="柴犬與灰色虎斑貓在門廊喝下午茶"></div>
     <div class="colophon">
       <span class="brand">BBLB</span>
       <span>逛累了，回來喝杯茶</span>
@@ -192,6 +265,7 @@ const BOARD = [
 ];
 const pad = n => String(n).padStart(2, "0");
 const index = document.getElementById("index");
+const stickyNav = document.getElementById("stickyNav");
 const board = document.getElementById("board");
 BOARD.forEach((g, i) => {
   const link = document.createElement("a");
@@ -199,6 +273,12 @@ BOARD.forEach((g, i) => {
   link.innerHTML = `<span class="no">${pad(i + 1)}</span><span class="cat"></span><span class="en">${g.en}</span>`;
   link.querySelector(".cat").textContent = g.group;
   index.appendChild(link);
+  const slink = document.createElement("a");
+  slink.href = "#sec-" + (i + 1);
+  slink.dataset.sec = "sec-" + (i + 1);
+  slink.innerHTML = `<span class="no">${pad(i + 1)}</span><span class="cat"></span>`;
+  slink.querySelector(".cat").textContent = g.group;
+  stickyNav.appendChild(slink);
 
   const sec = document.createElement("section");
   sec.id = "sec-" + (i + 1);
@@ -221,6 +301,65 @@ BOARD.forEach((g, i) => {
   sec.appendChild(grid);
   board.appendChild(sec);
 });
+
+// ===== Motion layer =====
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Ticker content (duplicated once for a seamless -50% loop)
+const tickerText = "歡迎回家　・　今天想去哪裡　・　柴犬與小灰守門　・　";
+document.getElementById("tickerTrack").innerHTML =
+  `<span>${tickerText.repeat(4)}</span><span>${tickerText.repeat(4)}</span>`;
+
+// Sticky index: show after the cover scrolls past
+const sticky = document.getElementById("stickyIndex");
+const cover = document.querySelector(".cover");
+new IntersectionObserver(([e]) => {
+  sticky.classList.toggle("show", !e.isIntersecting && e.boundingClientRect.top < 0);
+}, { threshold: 0 }).observe(cover);
+
+// Scrollspy: highlight current section in sticky index
+const spyLinks = [...stickyNav.querySelectorAll("a")];
+const spy = new IntersectionObserver(entries => {
+  for (const e of entries) {
+    if (e.isIntersecting) {
+      spyLinks.forEach(a => a.classList.toggle("active", a.dataset.sec === e.target.id));
+    }
+  }
+}, { rootMargin: "-30% 0px -60% 0px" });
+document.querySelectorAll("main section").forEach(sec => spy.observe(sec));
+
+// Stagger reveal: cards + section heads, 70ms apart within each section
+if (!reduced && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }
+  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+  document.querySelectorAll("main section").forEach(sec => {
+    sec.querySelectorAll(".sec-head, a.card").forEach((el, i) => {
+      el.style.setProperty("--d", (i * 70) + "ms");
+      el.classList.add("reveal");
+      io.observe(el);
+    });
+  });
+}
+
+// Footer parallax: tiny drift inside its frame, rAF-throttled
+const footerImg = document.getElementById("footerImg");
+if (!reduced && footerImg) {
+  let ticking = false;
+  const drift = () => {
+    ticking = false;
+    const r = footerImg.parentElement.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; // -0.5..0.5ish
+    footerImg.style.transform = `scale(1.06) translateY(${(-p * 14).toFixed(1)}px)`;
+  };
+  addEventListener("scroll", () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(drift); }
+  }, { passive: true });
+  drift();
+}
 </script>
 </body>
 </html>
