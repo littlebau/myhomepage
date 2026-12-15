@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BBLB 入口看板</title>
+<meta name="description" content="我們家的網站都在這裡，一個入口進來就好。">
+<style>
+  :root{
+    --paper:#f7f1e3; --card:#fffaf0; --ink:#4a3b2c; --muted:#8a7968;
+    --matcha:#8fae7e; --sky:#7fb3c8; --milktea:#c8a882; --sakura:#e0a8a8;
+    --border:#6b5138;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    background:var(--paper); color:var(--ink);
+    background-image:radial-gradient(#e9dfc9 1px, transparent 1px);
+    background-size:22px 22px;
+  }
+  .wrap{max-width:880px; margin:0 auto; padding:20px 16px 48px;}
+  header{text-align:center;}
+  header img{
+    width:100%; max-height:340px; object-fit:cover;
+    border:3px solid var(--border); border-radius:22px;
+    box-shadow:0 4px 0 rgba(107,81,56,.35);
+  }
+  h1{
+    font-family:"Noto Serif TC","Songti TC",serif;
+    font-size:clamp(30px,6vw,44px); letter-spacing:.14em; margin:20px 0 6px;
+  }
+  .sub{color:var(--muted); font-size:15px; letter-spacing:.08em;}
+  h2{
+    font-family:"Noto Serif TC","Songti TC",serif;
+    font-size:19px; letter-spacing:.2em; margin:34px 4px 14px;
+    display:flex; align-items:center; gap:10px;
+  }
+  h2::after{content:""; flex:1; border-top:2px dashed #cbb894;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px;}
+  a.card{
+    display:block; text-decoration:none; color:var(--ink);
+    background:var(--card); border:2.5px solid var(--border); border-radius:18px;
+    padding:18px 18px 16px; position:relative;
+    box-shadow:0 4px 0 rgba(107,81,56,.3);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  a.card:hover{transform:translateY(-2px); box-shadow:0 6px 0 rgba(107,81,56,.3);}
+  a.card:active{transform:translateY(2px); box-shadow:0 1px 0 rgba(107,81,56,.3);}
+  .tag{
+    display:inline-block; font-size:12px; letter-spacing:.12em;
+    padding:2px 10px; border-radius:999px; border:1.5px solid var(--border);
+    margin-bottom:10px;
+  }
+  .c-matcha{background:#dce8d2;} .c-sky{background:#d7e9f0;}
+  .c-milktea{background:#efdfc9;} .c-sakura{background:#f6dddd;}
+  .name{font-size:19px; font-weight:700; letter-spacing:.04em; margin-bottom:6px;}
+  .desc{font-size:14px; color:var(--muted); line-height:1.6;}
+  .go{position:absolute; right:16px; top:16px; font-size:18px; color:var(--muted);}
+  footer{text-align:center; color:var(--muted); font-size:13px; margin-top:44px; letter-spacing:.1em;}
+  @media (prefers-color-scheme:dark){
+    :root{--paper:#2e2620; --card:#3a3028; --ink:#f0e6d6; --muted:#b8a68e; --border:#a98a64;}
+    body{background-image:radial-gradient(#3d332a 1px, transparent 1px);}
+    .c-matcha{background:#43523c;} .c-sky{background:#37525e;}
+    .c-milktea{background:#5c4a33;} .c-sakura{background:#5e4040;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="assets/hero.webp" alt="柴犬與灰色虎斑貓在小屋門口迎接">
+    <h1>BBLB 入口看板</h1>
+    <p class="sub">我們家的網站都在這裡，從這裡進來就好</p>
+  </header>
+  <main id="board"></main>
+  <footer>柴犬與小灰在門口等你回家 🐾</footer>
+</div>
+<script>
+// 以後新增網站：在對應分類的 sites 裡加一筆就好
+const BOARD = [
+  { group:"天氣", color:"c-sky", sites:[
+    { name:"桃園平鎮天氣", desc:"家附近現在幾度、會不會下雨、未來七天", url:"https://littlebau.github.io/pingzhen-weather/" },
+    { name:"奇萊南華天氣", desc:"登山四天，春陽、天池、奇萊南峰", url:"https://littlebau.github.io/qilai-weather/" },
+  ]},
+  { group:"吃喝玩樂", color:"c-sakura", sites:[
+    { name:"桃園新店探索雷達", desc:"週末帶家人去的新咖啡廳和餐廳，可訂位標示", url:"https://littlebau.github.io/taoyuan-weekend/" },
+  ]},
+  { group:"閱讀", color:"c-matcha", sites:[
+    { name:"桃園圖書館每月新書精選", desc:"每月新進小說，AI 篩選後分類推薦", url:"https://littlebau.github.io/typl-new-novels/" },
+    { name:"小說與戲劇推薦清單", desc:"好看的小說和戲劇，依分數排好", url:"https://muse.ai/s/xiao-shuo-yu-xi-ju-tui-jian-d1b07f00-xwxr7k1cxfxq7ta/Woip16ANr9JWC4rimXRE9zBRXkFWoaXipvdFQ0IotTI" },
+  ]},
+  { group:"旅遊", color:"c-milktea", sites:[
+    { name:"林北旅遊", desc:"我們家的旅遊相簿、遊記和影片", url:"https://linbei-travel.vercel.app/?token=ilovefamily" },
+  ]},
+  { group:"其他", color:"c-sky", sites:[
+    { name:"Muse 新手指南", desc:"想用 AI 助理幫忙，先看這裡", url:"https://littlebau.github.io/muse-guide/" },
+  ]},
+];
+const board = document.getElementById("board");
+for (const g of BOARD) {
+  const h = document.createElement("h2"); h.textContent = g.group; board.appendChild(h);
+  const grid = document.createElement("div"); grid.className = "grid";
+  for (const s of g.sites) {
+    const a = document.createElement("a");
+    a.className = "card"; a.href = s.url; a.target = "_blank"; a.rel = "noopener";
+    a.innerHTML = `<span class="tag ${g.color}">${g.group}</span><span class="go">→</span>
+      <div class="name"></div><div class="desc"></div>`;
+    a.querySelector(".name").textContent = s.name;
+    a.querySelector(".desc").textContent = s.desc;
+    grid.appendChild(a);
+  }
+  board.appendChild(grid);
+}
+</script>
+</body>
+</html>
