@@ -8,213 +8,210 @@
 <link rel="icon" href="assets/icon.webp">
 <link rel="apple-touch-icon" href="assets/icon.webp">
 <meta name="apple-mobile-web-app-title" content="BBLB">
-<meta name="theme-color" content="#f3ead6">
+<meta name="theme-color" content="#f7f2e7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
+  /* ===== Layout system =====
+     Grid: 1120 container, 32 gutters (20 on mobile)
+     Spacing: 8pt scale — 8/16/24/32/48/64/96
+     Type: 64 display / 28 section / 20 name / 15 body / 11 meta */
   :root{
-    --paper:#f3ead6; --paper2:#efe3cb; --card:#fffdf4; --ink:#43352a; --muted:#8d7a66;
+    --paper:#f7f2e7; --ink:#3d2f24; --muted:#857258; --line:#ddd0b8;
     --matcha:#7d9b6a; --sky:#6ea3ba; --milktea:#b98f5e; --sakura:#cf8f8f;
-    --tape-matcha:rgba(150,180,130,.55); --tape-sky:rgba(140,185,205,.55);
-    --tape-milktea:rgba(205,170,125,.55); --tape-sakura:rgba(225,170,170,.55);
-    --shadow:0 10px 24px rgba(96,74,45,.18), 0 2px 6px rgba(96,74,45,.12);
+    --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
   body{
     font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
-    color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased;
-    background:
-      radial-gradient(ellipse 90% 60% at 15% 0%, rgba(225,205,160,.5), transparent 60%),
-      radial-gradient(ellipse 70% 50% at 90% 30%, rgba(200,220,190,.35), transparent 60%),
-      radial-gradient(ellipse 80% 55% at 10% 85%, rgba(235,200,195,.3), transparent 60%),
-      var(--paper);
+    background:var(--paper); color:var(--ink);
+    font-size:15px; line-height:1.75; -webkit-font-smoothing:antialiased;
   }
-  body::before{ /* 紙紋 */
-    content:""; position:fixed; inset:0; pointer-events:none; opacity:.5; z-index:0;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .3 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  .wrap{max-width:1120px; margin:0 auto; padding:0 var(--s4);}
+  ::selection{background:#e7d9ba;}
+  a:focus-visible{outline:2px solid var(--milktea); outline-offset:4px;}
+
+  /* ===== Masthead ===== */
+  .masthead{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:var(--s3) 0 var(--s2); border-bottom:1px solid var(--ink);
   }
-  .wrap{position:relative; z-index:1; max-width:980px; margin:0 auto; padding:0 22px;}
+  .masthead .brand{font-family:"Noto Serif TC",serif; font-weight:900;
+    font-size:18px; letter-spacing:.42em;}
+  .masthead .issue{font-size:11px; letter-spacing:.32em; color:var(--muted);}
 
-  /* ---------- 封面：手帳第一頁 ---------- */
-  .cover{position:relative; padding:52px 0 10px; display:grid;
-    grid-template-columns:auto 1fr; gap:8px 30px; align-items:start;}
-  .vertical{
-    writing-mode:vertical-rl; letter-spacing:.55em; font-family:"Noto Serif TC",serif;
-    font-size:15px; font-weight:700; color:var(--milktea); padding-top:14px;
-    border-right:1px dashed rgba(185,143,94,.5); padding-right:14px; min-height:300px;
+  /* ===== Cover: title left, image right, one baseline grid ===== */
+  .cover{
+    display:grid; grid-template-columns:5fr 7fr; gap:var(--s5);
+    padding:var(--s6) 0 var(--s7); align-items:start;
   }
-  .cover-photo{position:relative; transform:rotate(-1.6deg);}
-  .cover-photo .frame{background:var(--card); padding:14px 14px 52px; box-shadow:var(--shadow);
-    border-radius:4px;}
-  .cover-photo img{width:100%; height:min(52vh,440px); object-fit:cover; display:block; border-radius:2px;}
-  .cover-photo .caption{position:absolute; right:22px; bottom:12px; text-align:right;
-    font-family:"Ma Shan Zheng","Noto Serif TC",serif; font-size:21px; color:var(--muted); letter-spacing:.14em;}
-  .tape{position:absolute; width:118px; height:30px; z-index:3;
-    background:var(--tape-milktea); backdrop-filter:blur(1px);
-    clip-path:polygon(2% 12%, 98% 0%, 100% 88%, 0% 100%);
-    box-shadow:0 1px 3px rgba(96,74,45,.15);}
-  .tape.tl{top:-13px; left:34px; transform:rotate(-38deg);}
-  .tape.tr{top:-13px; right:34px; transform:rotate(38deg); background:var(--tape-sky);}
-  .stamp{position:absolute; right:6px; bottom:64px; z-index:4; width:86px; height:86px;
-    border:2.5px solid rgba(190,90,80,.75); border-radius:50%; color:rgba(190,90,80,.85);
-    display:grid; place-items:center; text-align:center; transform:rotate(9deg);
-    font-family:"Noto Serif TC",serif; font-weight:900; font-size:15px; line-height:1.35;
-    letter-spacing:.2em; background:rgba(255,250,238,.35);
-    box-shadow:inset 0 0 0 3px rgba(255,250,238,.5), inset 0 0 0 5px rgba(190,90,80,.35);}
-  .cover-title{grid-column:2; margin-top:-64px; position:relative; z-index:5; padding-left:26px;}
-  h1{font-family:"Noto Serif TC",serif; font-weight:900; line-height:1.05;
-     font-size:clamp(52px,10vw,96px); letter-spacing:.04em;
-     text-shadow:3px 3px 0 rgba(255,253,244,.9), 6px 6px 0 rgba(185,143,94,.28);}
-  h1 .zh{display:block; font-size:.42em; letter-spacing:.34em; margin-top:10px; color:#5d4936;}
-  .cover-sub{margin:18px 0 0 4px; max-width:430px; color:var(--muted); font-size:16px;}
-  .cover-sub b{color:var(--ink);}
+  .cover-text{padding-top:var(--s2);}
+  .cover-kicker{font-size:11px; letter-spacing:.42em; color:var(--milktea);
+    font-weight:700; margin-bottom:var(--s3);}
+  h1{font-family:"Noto Serif TC",serif; font-weight:900;
+     font-size:64px; line-height:1.18; letter-spacing:.08em;}
+  .cover-sub{margin-top:var(--s3); color:var(--muted); max-width:34ch;}
+  .cover-sub b{color:var(--ink); font-weight:700;}
+  .index{margin-top:var(--s5); border-top:1px solid var(--line);}
+  .index a{
+    display:flex; align-items:baseline; gap:var(--s2);
+    padding:10px 0; border-bottom:1px solid var(--line);
+    color:var(--ink); text-decoration:none;
+  }
+  .index .no{font-size:11px; letter-spacing:.2em; color:var(--muted); width:24px; flex:none;}
+  .index .cat{font-family:"Noto Serif TC",serif; font-weight:700; font-size:16px; letter-spacing:.14em;}
+  .index .en{margin-left:auto; font-size:11px; letter-spacing:.28em; color:var(--muted);}
+  .index a:hover .cat{color:var(--milktea);}
+  .cover-photo img{width:100%; aspect-ratio:4/3; object-fit:cover; display:block;}
+  .cover-photo figcaption{
+    display:flex; justify-content:space-between; gap:var(--s2);
+    padding-top:var(--s1); font-size:12px; color:var(--muted); letter-spacing:.08em;
+  }
 
-  /* ---------- 分類：手帳分頁標籤 ---------- */
-  section{margin-top:64px;}
-  .sec-head{display:flex; align-items:center; gap:16px; margin-bottom:26px;}
-  .tab{font-family:"Noto Serif TC",serif; font-weight:900; font-size:20px; letter-spacing:.3em;
-    color:#fffdf4; padding:7px 22px 7px 26px; border-radius:4px 14px 14px 4px;
-    transform:rotate(-1.2deg); box-shadow:0 4px 10px rgba(96,74,45,.22); position:relative;}
-  .tab::after{content:""; position:absolute; left:9px; top:50%; width:9px; height:9px;
-    transform:translateY(-50%); border-radius:50%; background:var(--paper);
-    box-shadow:inset 0 1px 2px rgba(96,74,45,.4);}
-  .squiggle{flex:1; height:8px; opacity:.65;
-    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='8'%3E%3Cpath d='M0 4 Q7 0 14 4 T28 4' fill='none' stroke='%23b98f5e' stroke-width='2'/%3E%3C/svg%3E") repeat-x center;}
+  /* ===== Sections ===== */
+  section{padding:var(--s6) 0 0;}
+  .sec-head{
+    display:flex; align-items:baseline; gap:var(--s2);
+    border-top:1px solid var(--ink); padding-top:var(--s2); margin-bottom:var(--s4);
+  }
+  .sec-head .no{font-size:11px; letter-spacing:.2em; color:var(--muted);}
+  .sec-head h2{font-family:"Noto Serif TC",serif; font-weight:900;
+    font-size:28px; letter-spacing:.22em; line-height:1.3;}
+  .sec-head .en{margin-left:auto; font-size:11px; letter-spacing:.32em; color:var(--muted);}
 
-  /* ---------- 卡片：拍立得 ---------- */
-  .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:34px 30px;}
-  .grid.single{grid-template-columns:minmax(0,540px); margin-left:9%;}
-  a.polaroid{position:relative; display:block; text-decoration:none; color:var(--ink);
-    background:var(--card); padding:14px 14px 20px; border-radius:4px; box-shadow:var(--shadow);
-    transform:rotate(var(--rot,-1deg));
-    transition:transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s ease;}
-  a.polaroid:hover{transform:rotate(0deg) translateY(-6px) scale(1.015);
-    box-shadow:0 22px 40px rgba(96,74,45,.24), 0 4px 10px rgba(96,74,45,.14); z-index:2;}
-  a.polaroid:active{transform:rotate(0deg) translateY(-1px) scale(.995);}
-  a.polaroid .tape{top:-14px; left:50%; margin-left:-59px; transform:rotate(-2deg); background:var(--tape);}
-  .photo{overflow:hidden; border-radius:2px;}
-  .photo img{width:100%; aspect-ratio:4/3; object-fit:cover; display:block;
-    transition:transform .5s ease;}
-  a.polaroid:hover .photo img{transform:scale(1.05);}
-  .card-body{padding:16px 6px 0; display:flex; align-items:flex-end; gap:14px;}
-  .card-text{flex:1; min-width:0;}
-  .name{font-family:"Noto Serif TC",serif; font-weight:900; font-size:21px; letter-spacing:.05em; line-height:1.35;}
-  .desc{color:var(--muted); font-size:14.5px; margin-top:5px;}
-  .go{flex:none; font-family:"Noto Serif TC",serif; font-weight:700; font-size:14.5px;
-    letter-spacing:.14em; color:#fffdf4; background:var(--accent);
-    padding:9px 18px 9px 21px; border-radius:999px; white-space:nowrap;
-    box-shadow:0 3px 0 rgba(96,74,45,.35); transition:transform .15s ease, box-shadow .15s ease;}
-  a.polaroid:hover .go{transform:translateY(-2px); box-shadow:0 5px 0 rgba(96,74,45,.35);}
-  a.polaroid:active .go{transform:translateY(1px); box-shadow:0 1px 0 rgba(96,74,45,.35);}
+  /* ===== Cards: strict 2-col grid, no boxes, whitespace separates ===== */
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:var(--s5) var(--s4);}
+  a.card{display:block; text-decoration:none; color:var(--ink);}
+  .card .photo{overflow:hidden;}
+  .card .photo img{width:100%; aspect-ratio:3/2; object-fit:cover; display:block;
+    transition:transform .6s cubic-bezier(.22,1,.36,1);}
+  a.card:hover .photo img{transform:scale(1.03);}
+  .card .meta{
+    display:flex; align-items:center; gap:var(--s1);
+    margin-top:var(--s2); font-size:11px; letter-spacing:.28em; color:var(--muted);
+  }
+  .card .dot{width:7px; height:7px; border-radius:50%; background:var(--accent); flex:none;}
+  .card .arrow{margin-left:auto; letter-spacing:0; font-size:15px; color:var(--ink);
+    transition:transform .3s ease;}
+  a.card:hover .arrow{transform:translateX(4px);}
+  .card .name{font-family:"Noto Serif TC",serif; font-weight:700;
+    font-size:20px; letter-spacing:.06em; line-height:1.45; margin-top:var(--s1);}
+  a.card:hover .name{text-decoration:underline; text-underline-offset:5px;
+    text-decoration-color:var(--accent); text-decoration-thickness:2px;}
+  .card .desc{color:var(--muted); margin-top:4px; max-width:42ch;}
 
-  /* ---------- 頁尾 ---------- */
-  footer{margin-top:84px; padding-bottom:56px; text-align:center;}
-  .footer-photo{position:relative; max-width:640px; margin:0 auto; transform:rotate(1.3deg);}
-  .footer-photo .frame{background:var(--card); padding:14px 14px 54px; box-shadow:var(--shadow); border-radius:4px;}
-  .footer-photo img{width:100%; height:min(40vh,320px); object-fit:cover; display:block; border-radius:2px;}
-  .footer-photo .caption{position:absolute; left:0; right:0; bottom:12px;
-    font-family:"Ma Shan Zheng","Noto Serif TC",serif; font-size:21px; color:var(--muted); letter-spacing:.16em;}
-  .footer-photo .tape{top:-14px; left:50%; margin-left:-59px; transform:rotate(2deg); background:var(--tape-sakura);}
-  footer .note{margin-top:30px; color:var(--muted); font-size:14px; letter-spacing:.22em;}
+  /* ===== Footer ===== */
+  footer{padding:var(--s7) 0 var(--s6);}
+  footer img{width:100%; aspect-ratio:21/9; object-fit:cover; display:block;}
+  .colophon{
+    display:flex; justify-content:space-between; gap:var(--s2); flex-wrap:wrap;
+    border-top:1px solid var(--ink); margin-top:var(--s4); padding-top:var(--s2);
+    font-size:12px; letter-spacing:.14em; color:var(--muted);
+  }
+  .colophon .brand{font-family:"Noto Serif TC",serif; font-weight:900;
+    color:var(--ink); letter-spacing:.42em;}
 
-  @media (max-width:680px){
-    .cover{grid-template-columns:1fr; padding-top:34px;}
-    .vertical{display:none;}
-    .cover-title{grid-column:1; margin-top:-46px; padding-left:12px;}
-    .stamp{width:72px; height:72px; font-size:13px; bottom:56px;}
-    .grid{grid-template-columns:1fr; gap:30px;}
-    .grid.single{grid-template-columns:1fr; margin-left:0;}
-    .cover-photo .caption{font-size:17px; right:14px;}
-    .photo img{aspect-ratio:16/10;}
-    section{margin-top:52px;}
+  /* ===== Mobile ===== */
+  @media (max-width:760px){
+    .wrap{padding:0 20px;}
+    .cover{grid-template-columns:1fr; gap:var(--s4); padding:var(--s5) 0 var(--s6);}
+    h1{font-size:44px;}
+    .index{margin-top:var(--s4);}
+    section{padding-top:var(--s5);}
+    .grid{grid-template-columns:1fr; gap:var(--s4);}
+    .sec-head h2{font-size:24px;}
+    footer{padding:var(--s6) 0 var(--s5);}
+    footer img{aspect-ratio:4/3;}
   }
   @media (prefers-color-scheme:dark){
-    :root{--paper:#2b2119; --card:#3a2f24; --ink:#f2e7d3; --muted:#bfae94;}
-    body{background:
-      radial-gradient(ellipse 90% 60% at 15% 0%, rgba(120,90,55,.35), transparent 60%),
-      radial-gradient(ellipse 70% 50% at 90% 30%, rgba(80,105,75,.25), transparent 60%),
-      var(--paper);}
-    h1{text-shadow:3px 3px 0 rgba(43,33,25,.9), 6px 6px 0 rgba(185,143,94,.3);}
-    h1 .zh{color:#d8c6a8;}
-    .tab::after{background:var(--paper);}
+    :root{--paper:#26201a; --ink:#efe5d2; --muted:#b3a088; --line:#453a2e;}
+    ::selection{background:#4c3f2e;}
   }
-  @media (prefers-reduced-motion:reduce){ *{transition:none !important;} }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;} html{scroll-behavior:auto;}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
+
+  <div class="masthead">
+    <span class="brand">BBLB</span>
+    <span class="issue">我們家的入口</span>
+  </div>
+
   <header class="cover">
-    <div class="vertical">我們家的入口・柴犬與小灰守門</div>
-    <div class="cover-photo">
-      <span class="tape tl"></span><span class="tape tr"></span>
-      <div class="frame">
-        <img src="assets/hero.webp" alt="柴犬與灰色虎斑貓在小屋門口迎接">
-        <p class="caption">歡迎回家，今天想去哪裡？</p>
-      </div>
-      <div class="stamp">我們家<br>專用</div>
+    <div class="cover-text">
+      <p class="cover-kicker">FAMILY PORTAL</p>
+      <h1>入口<br>看板</h1>
+      <p class="cover-sub">家裡做的網站都收在這一頁，<b>從這裡進去就好</b>，不用再記一串網址。柴犬與小灰在門口守著。</p>
+      <nav class="index" id="index" aria-label="分類索引"></nav>
     </div>
-    <div class="cover-title">
-      <h1>BBLB<span class="zh">入口看板</span></h1>
-      <p class="cover-sub">家裡做的網站都貼在這本手帳裡，<b>從這一頁進去就好</b>，不用再記一串網址。</p>
-    </div>
+    <figure class="cover-photo">
+      <img src="assets/hero.webp" alt="柴犬與灰色虎斑貓在小屋門口迎接">
+      <figcaption><span>小屋門口，柴犬與小灰</span><span>歡迎回家</span></figcaption>
+    </figure>
   </header>
 
   <main id="board"></main>
 
   <footer>
-    <div class="footer-photo">
-      <span class="tape"></span>
-      <div class="frame">
-        <img src="assets/footer.webp" alt="柴犬與灰色虎斑貓在門廊喝下午茶">
-        <p class="caption">逛累了，回來喝杯茶</p>
-      </div>
+    <img src="assets/footer.webp" alt="柴犬與灰色虎斑貓在門廊喝下午茶">
+    <div class="colophon">
+      <span class="brand">BBLB</span>
+      <span>逛累了，回來喝杯茶</span>
+      <span>柴犬與小灰在門口等你回家</span>
     </div>
-    <p class="note">柴犬與小灰在門口等你回家</p>
   </footer>
+
 </div>
 
 <script>
 // 以後新增網站：在對應分類的 sites 裡加一筆（name / desc / url / img），
-// img 放 assets/ 裡的插圖；新分類就複製一整組 { group, accent, tape, sites }。
+// img 放 assets/ 裡的插圖；新分類就複製一整組 { group, en, accent, sites }。
 const BOARD = [
-  { group:"天氣", accent:"#6ea3ba", tape:"var(--tape-sky)", sites:[
+  { group:"天氣", en:"WEATHER", accent:"#6ea3ba", sites:[
     { name:"桃園平鎮天氣", desc:"家附近現在幾度、會不會下雨、未來七天", img:"assets/scene-weather.webp", url:"https://littlebau.github.io/pingzhen-weather/" },
     { name:"奇萊南華天氣", desc:"登山四天，春陽、天池、奇萊南峰", img:"assets/scene-mountain.webp", url:"https://littlebau.github.io/qilai-weather/" },
   ]},
-  { group:"吃喝玩樂", accent:"#cf8f8f", tape:"var(--tape-sakura)", sites:[
+  { group:"吃喝玩樂", en:"FOOD & FUN", accent:"#cf8f8f", sites:[
     { name:"桃園新店探索雷達", desc:"週末帶家人去的新咖啡廳和餐廳，可訂位標示", img:"assets/scene-cafe.webp", url:"https://littlebau.github.io/taoyuan-weekend/" },
   ]},
-  { group:"閱讀", accent:"#7d9b6a", tape:"var(--tape-matcha)", sites:[
+  { group:"閱讀", en:"READING", accent:"#7d9b6a", sites:[
     { name:"桃園圖書館每月新書精選", desc:"每月新進小說，AI 篩選後分類推薦", img:"assets/scene-reading.webp", url:"https://littlebau.github.io/typl-new-novels/" },
     { name:"小說與戲劇推薦清單", desc:"好看的小說和戲劇，依分數排好", img:"assets/footer.webp", url:"https://muse.ai/s/xiao-shuo-yu-xi-ju-tui-jian-d1b07f00-xwxr7k1cxfxq7ta/Woip16ANr9JWC4rimXRE9zBRXkFWoaXipvdFQ0IotTI" },
   ]},
-  { group:"旅遊", accent:"#b98f5e", tape:"var(--tape-milktea)", sites:[
+  { group:"旅遊", en:"TRAVEL", accent:"#b98f5e", sites:[
     { name:"林北旅遊", desc:"我們家的旅遊相簿、遊記和影片", img:"assets/hero.webp", url:"https://linbei-travel.vercel.app/?token=ilovefamily" },
   ]},
-  { group:"其他", accent:"#6ea3ba", tape:"var(--tape-sky)", sites:[
+  { group:"其他", en:"MORE", accent:"#6ea3ba", sites:[
     { name:"Muse 新手指南", desc:"想用 AI 助理幫忙，先看這裡", img:"assets/icon.webp", url:"https://littlebau.github.io/muse-guide/" },
   ]},
 ];
+const pad = n => String(n).padStart(2, "0");
+const index = document.getElementById("index");
 const board = document.getElementById("board");
-let cardIndex = 0;
-for (const g of BOARD) {
+BOARD.forEach((g, i) => {
+  const link = document.createElement("a");
+  link.href = "#sec-" + (i + 1);
+  link.innerHTML = `<span class="no">${pad(i + 1)}</span><span class="cat"></span><span class="en">${g.en}</span>`;
+  link.querySelector(".cat").textContent = g.group;
+  index.appendChild(link);
+
   const sec = document.createElement("section");
-  sec.innerHTML = `<div class="sec-head"><span class="tab" style="background:${g.accent}">${g.group}</span><div class="squiggle"></div></div>`;
-  const grid = document.createElement("div"); grid.className = "grid" + (g.sites.length === 1 ? " single" : "");
+  sec.id = "sec-" + (i + 1);
+  sec.innerHTML = `<div class="sec-head"><span class="no">${pad(i + 1)}</span><h2></h2><span class="en">${g.en}</span></div>`;
+  sec.querySelector("h2").textContent = g.group;
+  const grid = document.createElement("div"); grid.className = "grid";
   for (const s of g.sites) {
     const a = document.createElement("a");
-    a.className = "polaroid"; a.href = s.url; a.target = "_blank"; a.rel = "noopener";
+    a.className = "card"; a.href = s.url; a.target = "_blank"; a.rel = "noopener";
     a.style.setProperty("--accent", g.accent);
-    a.style.setProperty("--tape", g.tape);
-    a.style.setProperty("--rot", (cardIndex % 2 === 0 ? -1.1 : 1) + "deg");
-    cardIndex++;
-    a.innerHTML = `<span class="tape"></span>
-      <div class="photo"><img loading="lazy" alt=""></div>
-      <div class="card-body">
-        <div class="card-text"><div class="name"></div><div class="desc"></div></div>
-        <span class="go">打開看看</span>
-      </div>`;
+    a.innerHTML = `<div class="photo"><img loading="lazy" alt=""></div>
+      <div class="meta"><span class="dot"></span><span>${g.en}</span><span class="arrow">→</span></div>
+      <div class="name"></div><div class="desc"></div>`;
     a.querySelector("img").src = s.img;
     a.querySelector("img").alt = s.name;
     a.querySelector(".name").textContent = s.name;
@@ -223,7 +220,7 @@ for (const g of BOARD) {
   }
   sec.appendChild(grid);
   board.appendChild(sec);
-}
+});
 </script>
 </body>
 </html>
