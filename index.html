@@ -29,6 +29,17 @@
   h1{font-family:"Noto Serif TC",serif; font-weight:900; font-size:40px;
      letter-spacing:.1em; line-height:1.25; margin-top:6px;}
   .sub{color:var(--muted); margin-top:6px;}
+  .points{display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:14px; list-style:none;}
+  .points li{font-size:14px; font-weight:700; padding-left:16px; position:relative;}
+  .points li::before{content:""; position:absolute; left:0; top:.62em; width:7px; height:7px; background:var(--milktea);}
+  .group-note{color:var(--muted); font-size:14px; margin-top:6px;}
+  .service{margin-top:44px; border-top:3px double var(--ink); padding-top:20px;}
+  .service h2{font-family:"Noto Serif TC",serif; font-weight:900; font-size:20px; letter-spacing:.22em;}
+  .service p{color:var(--muted); margin-top:6px; font-size:14px;}
+  .service ul{list-style:none; margin-top:12px; display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .service li{border:1px solid var(--line); border-left:3px solid var(--milktea); padding:12px 16px; font-weight:700;}
+  .service li span{display:block; font-weight:400; color:var(--muted); font-size:13px;}
+  @media (max-width:640px){.service ul{grid-template-columns:1fr;}}
 
   .tabs{
     position:sticky; top:0; z-index:10; background:var(--paper);
@@ -86,6 +97,11 @@
     <p class="kicker">我們家的網站都在這裡</p>
     <h1>我們家的入口網站</h1>
     <p class="sub">點卡片進去就好。</p>
+    <ul class="points">
+      <li>無私人資訊，安心使用</li>
+      <li>AI 定期自動更新，不用自己維護</li>
+      <li>想自動收集公開資料，可聯繫版主建網站</li>
+    </ul>
   </header>
 
   <div class="tabs">
@@ -94,6 +110,17 @@
   </div>
 
   <main id="board"></main>
+
+  <section class="service" aria-label="版主的 AI 技能服務">
+    <h2>版主的 AI 技能服務</h2>
+    <p>有些私密技能沒有放在網站上，需要時聯繫版主就好。</p>
+    <ul>
+      <li>搶訂房<span>太平山莊、松雪樓</span></li>
+      <li>監控島語訂位<span>有空位即時通知</span></li>
+      <li>搶演唱會<span>熱門場次搶票</span></li>
+      <li>旅遊天氣監控<span>國內外旅遊地點，臨時建站追蹤</span></li>
+    </ul>
+  </section>
 
   <footer>
     <span class="brand">我們家的入口網站</span>
@@ -117,7 +144,7 @@ const BOARD = [
     { name:"桃園圖書館每月新書精選", desc:"每月新進小說，AI 篩選後分類推薦", url:"https://littlebau.github.io/typl-new-novels/" },
     { name:"小說與戲劇推薦清單", desc:"好看的小說和戲劇，依分數排好", url:"https://muse.ai/s/xiao-shuo-yu-xi-ju-tui-jian-d1b07f00-xwxr7k1cxfxq7ta/Woip16ANr9JWC4rimXRE9zBRXkFWoaXipvdFQ0IotTI" },
   ]},
-  { group:"出遊活動的天氣追蹤", accent:"#6ea3ba", sites:[
+  { group:"出遊活動的天氣追蹤", accent:"#6ea3ba", note:"國內外旅遊想看天氣，也可以隨時臨時做一個旅遊地點的天氣監控網站，聯繫版主就好。", sites:[
     { name:"奇萊南華天氣", desc:"登山四天，春陽、天池、奇萊南峰", url:"https://littlebau.github.io/qilai-weather/" },
   ]},
 ];
@@ -144,6 +171,7 @@ function render(){
     const h = document.createElement("h2");
     h.className = "group-title"; h.textContent = g.group;
     board.appendChild(h);
+    if (g.note) { const n=document.createElement("p"); n.className="group-note"; n.textContent=g.note; board.appendChild(n); }
     const grid = document.createElement("div"); grid.className = "grid";
     for (const s of g.sites) grid.appendChild(card(s, g.accent));
     board.appendChild(grid);
