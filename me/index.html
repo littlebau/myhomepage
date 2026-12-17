@@ -74,7 +74,7 @@
   .card .name{font-family:"Noto Serif TC",serif; font-weight:700; font-size:19px;
     letter-spacing:.05em; line-height:1.45; display:flex; justify-content:space-between; gap:8px;}
   .card .arrow{color:var(--muted); flex:none;}
-  .card .desc{color:var(--muted); margin-top:6px; font-size:14px;}
+  .card .desc{color:var(--ink); opacity:.85; margin-top:8px; font-size:15px; line-height:1.65;}
 
   footer{margin-top:48px; padding-top:16px; border-top:1px solid var(--ink);
     font-size:12px; letter-spacing:.2em; color:var(--muted);
@@ -138,18 +138,18 @@
 // 這是自己版：含旅遊（照片、遊記、影片較私人），不要把這個網址分享給家人。
 const BOARD = [
   { group:"吃喝玩樂", accent:"#cf8f8f", sites:[
-    { name:"桃園家人的新聞台", desc:"平鎮・內壢・龍岡・中壢・楊梅・青埔優先，每日更新", url:"https://littlebau.github.io/taoyuan-events/" },
-    { name:"桃園新店探索雷達", desc:"週末帶家人去的新咖啡廳和餐廳，可訂位標示", url:"https://littlebau.github.io/taoyuan-weekend/" },
+    { name:"桃園家人的新聞台", desc:"自動蒐集我們關心的桃園新聞。", url:"https://littlebau.github.io/taoyuan-events/" },
+    { name:"桃園新店探索雷達", desc:"每天去各大論壇，蒐集感興趣的咖啡廳跟餐廳，讓週末有地方可以去嘗鮮。", url:"https://littlebau.github.io/taoyuan-weekend/" },
   ]},
   { group:"小說與戲劇", accent:"#7d9b6a", sites:[
-    { name:"桃園圖書館每月新書精選", desc:"每月新進小說，AI 篩選後分類推薦", url:"https://littlebau.github.io/typl-new-novels/" },
-    { name:"小說與戲劇推薦清單", desc:"好看的小說和戲劇，依分數排好", url:"https://muse.ai/s/xiao-shuo-yu-xi-ju-tui-jian-d1b07f00-xwxr7k1cxfxq7ta/Woip16ANr9JWC4rimXRE9zBRXkFWoaXipvdFQ0IotTI" },
+    { name:"桃園圖書館每月新書精選", desc:"從桃園圖書館每月新書中，快速找到自己感興趣的書。", url:"https://littlebau.github.io/typl-new-novels/" },
+    { name:"小說與戲劇推薦清單", desc:"依自己的標準與喜好，找出感興趣的小說與戲劇，解決書荒與劇荒。", url:"https://muse.ai/s/xiao-shuo-yu-xi-ju-tui-jian-d1b07f00-xwxr7k1cxfxq7ta/Woip16ANr9JWC4rimXRE9zBRXkFWoaXipvdFQ0IotTI" },
   ]},
   { group:"旅遊", accent:"#b98f5e", sites:[
     { name:"林北旅遊", desc:"我們家的旅遊相簿、遊記和影片", url:"https://linbei-travel.vercel.app/?token=ilovefamily" },
   ]},
   { group:"出遊活動的天氣追蹤", accent:"#6ea3ba", note:"國內外旅遊想看天氣，也可以隨時臨時做一個旅遊地點的天氣監控網站，聯繫版主就好。", sites:[
-    { name:"奇萊南華天氣", desc:"登山四天，春陽、天池、奇萊南峰", url:"https://littlebau.github.io/qilai-weather/" },
+    { name:"奇萊南華天氣", desc:"去奇萊南華爬山，用三種天氣模型，關注每一天的天氣變化。", url:"https://littlebau.github.io/qilai-weather/" },
   ]},
 ];
 
