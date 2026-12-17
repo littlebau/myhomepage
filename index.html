@@ -13,7 +13,7 @@
 <style>
   :root{
     --paper:#f7f2e7; --ink:#3d2f24; --muted:#77644c; --line:#ddd0b8;
-    --matcha:#7d9b6a; --sky:#6ea3ba; --milktea:#b98f5e; --sakura:#cf8f8f;
+    --matcha:#5f7d57; --sky:#4f7f9b; --milktea:#a87c4f; --sakura:#c96f6f; --brown:#8a6a48;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   body{
@@ -48,12 +48,16 @@
   .tabs p{font-size:13px; color:var(--muted); margin-bottom:10px;}
   .tabrow{display:flex; flex-wrap:wrap; gap:8px;}
   .tab{
-    font:inherit; font-weight:700; font-size:15px; letter-spacing:.08em;
+    font:inherit; font-weight:700; font-size:15px; letter-spacing:.06em;
     min-height:44px; padding:8px 18px; cursor:pointer;
-    background:transparent; color:var(--ink);
-    border:1.5px solid var(--ink); border-radius:2px;
+    background:var(--tint,#efe6d4); color:var(--ink);
+    border:1.5px solid var(--brown); border-radius:999px;
+    display:inline-flex; align-items:center; gap:8px;
   }
-  .tab[aria-selected="true"]{background:var(--ink); color:var(--paper);}
+  .tab::before{content:""; width:10px; height:10px; border-radius:50%;
+    background:var(--accent,var(--milktea)); border:1.5px solid var(--brown); flex:none;}
+  .tab[aria-selected="true"]{background:var(--accent,var(--ink)); color:#fffdf6;}
+  .tab[aria-selected="true"]::before{background:#fffdf6;}
 
   main{padding-top:8px;}
   .group-title{
@@ -62,14 +66,20 @@
     display:flex; align-items:center; gap:12px;
   }
   .group-title::after{content:""; flex:1; border-top:1px solid var(--line);}
+  .group-title .chip{background:var(--tint); border:1.5px solid var(--brown);
+    border-radius:999px; padding:3px 16px 4px; font-size:18px;}
   .grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px;}
   a.card{
     display:block; text-decoration:none; color:var(--ink);
-    border:1px solid var(--line); border-top:3px solid var(--accent);
-    background:color-mix(in srgb, var(--paper) 60%, #fff);
-    padding:18px; min-height:104px;
+    border:1.5px solid var(--brown); border-top:6px solid var(--accent);
+    border-radius:10px;
+    background:linear-gradient(180deg, var(--tint), color-mix(in srgb, var(--paper) 55%, #fff) 72%);
+    padding:16px 18px 18px; min-height:104px;
   }
-  a.card:hover{border-color:var(--accent);}
+  a.card:hover{border-color:var(--accent); box-shadow:0 3px 0 var(--accent);}
+  .card .tag{display:inline-block; font-size:12px; font-weight:700; letter-spacing:.14em;
+    background:var(--accent); color:#fffdf6; border:1.5px solid var(--brown);
+    border-radius:999px; padding:1px 12px 2px; margin-bottom:10px;}
   .card .name{font-family:"Noto Serif TC",serif; font-weight:700; font-size:19px;
     letter-spacing:.05em; line-height:1.45; display:flex; justify-content:space-between; gap:8px;}
   .card .arrow{color:var(--muted); flex:none;}
@@ -87,7 +97,7 @@
   }
   @media (prefers-color-scheme:dark){
     :root{--paper:#26201a; --ink:#efe5d2; --muted:#b3a088; --line:#453a2e;}
-    a.card{background:#2e2620;}
+    a.card{background:linear-gradient(180deg, color-mix(in srgb, var(--accent) 32%, #2e2620), #2e2620 72%);}
   }
 </style>
 </head>
@@ -136,15 +146,15 @@
 // 「閱讀」分類已改名「小說與戲劇」（2026-12-17 使用者指定）。
 // 這是家人版：不放旅遊（照片、遊記、影片較私人），旅遊只在自己版 me/。
 const BOARD = [
-  { group:"吃喝玩樂", accent:"#cf8f8f", sites:[
+  { group:"吃喝玩樂", accent:"#c96f6f", tint:"#f7e0d8", sites:[
     { name:"桃園家人的新聞台", desc:"自動蒐集我們關心的桃園新聞。", url:"https://littlebau.github.io/taoyuan-events/" },
     { name:"桃園新店探索雷達", desc:"每天去各大論壇，蒐集感興趣的咖啡廳跟餐廳，讓週末有地方可以去嘗鮮。", url:"https://littlebau.github.io/taoyuan-weekend/" },
   ]},
-  { group:"小說與戲劇", accent:"#7d9b6a", sites:[
+  { group:"小說與戲劇", accent:"#5f7d57", tint:"#e2ecd6", sites:[
     { name:"桃園圖書館每月新書精選", desc:"從桃園圖書館每月新書中，快速找到自己感興趣的書。", url:"https://littlebau.github.io/typl-new-novels/" },
     { name:"小說與戲劇推薦清單", desc:"依自己的標準與喜好，找出感興趣的小說與戲劇，解決書荒與劇荒。", url:"https://muse.ai/s/xiao-shuo-yu-xi-ju-tui-jian-d1b07f00-xwxr7k1cxfxq7ta/Woip16ANr9JWC4rimXRE9zBRXkFWoaXipvdFQ0IotTI" },
   ]},
-  { group:"出遊活動的天氣追蹤", accent:"#6ea3ba", note:"國內外旅遊想看天氣，也可以隨時臨時做一個旅遊地點的天氣監控網站，聯繫版主就好。", sites:[
+  { group:"出遊活動的天氣追蹤", accent:"#4f7f9b", tint:"#dbe9f2", note:"國內外旅遊想看天氣，也可以隨時臨時做一個旅遊地點的天氣監控網站，聯繫版主就好。", sites:[
     { name:"奇萊南華天氣", desc:"去奇萊南華爬山，用三種天氣模型，關注每一天的天氣變化。", url:"https://littlebau.github.io/qilai-weather/" },
   ]},
 ];
@@ -154,11 +164,13 @@ const board = document.getElementById("board");
 const cats = ["全部", ...BOARD.map(g => g.group)];
 let current = "全部";
 
-function card(s, accent){
+function card(s, g){
   const a = document.createElement("a");
   a.className = "card"; a.href = s.url; a.target = "_blank"; a.rel = "noopener";
-  a.style.setProperty("--accent", accent);
-  a.innerHTML = `<div class="name"><span></span><span class="arrow">→</span></div><div class="desc"></div>`;
+  a.style.setProperty("--accent", g.accent);
+  a.style.setProperty("--tint", g.tint);
+  a.innerHTML = `<span class="tag"></span><div class="name"><span></span><span class="arrow">→</span></div><div class="desc"></div>`;
+  a.querySelector(".tag").textContent = g.group;
   a.querySelector(".name span").textContent = s.name;
   a.querySelector(".desc").textContent = s.desc;
   return a;
@@ -169,11 +181,14 @@ function render(){
   for (const g of BOARD) {
     if (current !== "全部" && current !== g.group) continue;
     const h = document.createElement("h2");
-    h.className = "group-title"; h.textContent = g.group;
+    h.className = "group-title";
+    h.style.setProperty("--tint", g.tint);
+    h.innerHTML = `<span class="chip"></span>`;
+    h.querySelector(".chip").textContent = g.group;
     board.appendChild(h);
     if (g.note) { const n=document.createElement("p"); n.className="group-note"; n.textContent=g.note; board.appendChild(n); }
     const grid = document.createElement("div"); grid.className = "grid";
-    for (const s of g.sites) grid.appendChild(card(s, g.accent));
+    for (const s of g.sites) grid.appendChild(card(s, g));
     board.appendChild(grid);
   }
   tabrow.querySelectorAll(".tab").forEach(b =>
@@ -184,6 +199,8 @@ for (const c of cats) {
   const b = document.createElement("button");
   b.className = "tab"; b.type = "button"; b.dataset.cat = c;
   b.setAttribute("role", "tab"); b.textContent = c;
+  const g = BOARD.find(x => x.group === c);
+  if (g) { b.style.setProperty("--accent", g.accent); b.style.setProperty("--tint", g.tint); }
   b.addEventListener("click", () => { current = c; render(); });
   tabrow.appendChild(b);
 }
