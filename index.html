@@ -103,9 +103,10 @@
 <script>
 // 以後新增網站：在對應分類的 sites 裡加一筆（name / desc / url）；
 // 新分類就複製一整組 { group, accent, sites }，按鈕會自動多一個。
+// 規則（2026-12-17 使用者指定）：未來活動天氣追蹤網站都放「出遊活動的天氣追蹤」分類；
+// 平常天氣用 App 看就好，不放入口網站。
 const BOARD = [
-  { group:"天氣", accent:"#6ea3ba", sites:[
-    { name:"桃園平鎮天氣", desc:"家附近現在幾度、會不會下雨、未來七天", url:"https://littlebau.github.io/pingzhen-weather/" },
+  { group:"出遊活動的天氣追蹤", accent:"#6ea3ba", sites:[
     { name:"奇萊南華天氣", desc:"登山四天，春陽、天池、奇萊南峰", url:"https://littlebau.github.io/qilai-weather/" },
   ]},
   { group:"吃喝玩樂", accent:"#cf8f8f", sites:[
