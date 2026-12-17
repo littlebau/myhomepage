@@ -83,6 +83,7 @@
   .card .name{font-family:"Noto Serif TC",serif; font-weight:700; font-size:19px;
     letter-spacing:.05em; line-height:1.45; display:flex; justify-content:space-between; gap:8px;}
   .card .arrow{color:var(--muted); flex:none;}
+  .card .meta{margin-top:10px;padding-top:8px;border-top:1px dashed var(--brown);font-size:13.5px;font-weight:700;line-height:1.6;color:var(--ink);}
   .card .desc{color:var(--ink); opacity:.85; margin-top:8px; font-size:15px; line-height:1.65;}
 
   footer{margin-top:48px; padding-top:16px; border-top:1px solid var(--ink);
@@ -147,15 +148,15 @@
 // 這是家人版：不放旅遊（照片、遊記、影片較私人），旅遊只在自己版 me/。
 const BOARD = [
   { group:"吃喝玩樂", accent:"#c96f6f", tint:"#f7e0d8", sites:[
-    { name:"桃園家人的新聞台", desc:"自動蒐集我們關心的桃園新聞。", url:"https://littlebau.github.io/taoyuan-events/" },
-    { name:"桃園新店探索雷達", desc:"每天去各大論壇，蒐集感興趣的咖啡廳跟餐廳，讓週末有地方可以去嘗鮮。", url:"https://littlebau.github.io/taoyuan-weekend/" },
+    { name:"桃園家人的新聞台", desc:"自動蒐集我們關心的桃園新聞。", meta:"更新：每日更新｜範圍：桃園活動、重大建設、福利、交通、事件，地方依平鎮、內壢、龍岡、中壢、楊梅、青埔優先", url:"https://littlebau.github.io/taoyuan-events/" },
+    { name:"桃園新店探索雷達", desc:"每天去各大論壇，蒐集感興趣的咖啡廳跟餐廳，讓週末有地方可以去嘗鮮。", meta:"更新：每週四更新｜範圍：近一個月新開咖啡廳餐廳，平鎮、中壢、楊梅、青埔優先", url:"https://littlebau.github.io/taoyuan-weekend/" },
   ]},
   { group:"小說與戲劇", accent:"#5f7d57", tint:"#e2ecd6", sites:[
-    { name:"桃園圖書館每月新書精選", desc:"從桃園圖書館每月新書中，快速找到自己感興趣的書。", url:"https://littlebau.github.io/typl-new-novels/" },
-    { name:"小說與戲劇推薦清單", desc:"依自己的標準與喜好，找出感興趣的小說與戲劇，解決書荒與劇荒。", url:"https://littlebau.github.io/novel-drama/" },
+    { name:"桃園圖書館每月新書精選", desc:"從桃園圖書館每月新書中，快速找到自己感興趣的書。", meta:"更新：每月 5 日更新｜範圍：桃園圖書館上個月新進小說", url:"https://littlebau.github.io/typl-new-novels/" },
+    { name:"小說與戲劇推薦清單", desc:"依自己的標準與喜好，找出感興趣的小說與戲劇，解決書荒與劇荒。", meta:"更新：每週六更新｜範圍：只找 2026-12-11 之後新出現、討論度高的小說戲劇", url:"https://littlebau.github.io/novel-drama/" },
   ]},
   { group:"出遊活動的天氣追蹤", accent:"#4f7f9b", tint:"#dbe9f2", note:"國內外旅遊想看天氣，也可以隨時臨時做一個旅遊地點的天氣監控網站，聯繫版主就好。", sites:[
-    { name:"奇萊南華天氣", desc:"去奇萊南華爬山，用三種天氣模型，關注每一天的天氣變化。", url:"https://littlebau.github.io/qilai-weather/" },
+    { name:"奇萊南華天氣", desc:"去奇萊南華爬山，用三種天氣模型，關注每一天的天氣變化。", meta:"更新：每日更新｜範圍：12/21–12/24 春陽、天池、奇萊南峰三地三模型", url:"https://littlebau.github.io/qilai-weather/" },
   ]},
 ];
 
@@ -169,10 +170,11 @@ function card(s, g){
   a.className = "card"; a.href = s.url; a.target = "_blank"; a.rel = "noopener";
   a.style.setProperty("--accent", g.accent);
   a.style.setProperty("--tint", g.tint);
-  a.innerHTML = `<span class="tag"></span><div class="name"><span></span><span class="arrow">→</span></div><div class="desc"></div>`;
+  a.innerHTML = `<span class="tag"></span><div class="name"><span></span><span class="arrow">→</span></div><div class="desc"></div><div class="meta"></div>`;
   a.querySelector(".tag").textContent = g.group;
   a.querySelector(".name span").textContent = s.name;
   a.querySelector(".desc").textContent = s.desc;
+  const m=a.querySelector(".meta"); if(s.meta){m.textContent=s.meta;}else{m.remove();}
   return a;
 }
 
