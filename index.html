@@ -103,12 +103,10 @@
 <script>
 // 以後新增網站：在對應分類的 sites 裡加一筆（name / desc / url）；
 // 新分類就複製一整組 { group, accent, sites }，按鈕會自動多一個。
-// 規則（2026-12-17 使用者指定）：未來活動天氣追蹤網站都放「出遊活動的天氣追蹤」分類；
-// 平常天氣用 App 看就好，不放入口網站。
+// 規則（2026-12-17 使用者指定）：未來活動天氣追蹤網站都放「出遊活動的天氣追蹤」分類，
+// 且該分類放最後；平常天氣用 App 看就好，不放入口網站。
+// 這是家人版：不放旅遊（照片、遊記、影片較私人），旅遊只在自己版 me/。
 const BOARD = [
-  { group:"出遊活動的天氣追蹤", accent:"#6ea3ba", sites:[
-    { name:"奇萊南華天氣", desc:"登山四天，春陽、天池、奇萊南峰", url:"https://littlebau.github.io/qilai-weather/" },
-  ]},
   { group:"吃喝玩樂", accent:"#cf8f8f", sites:[
     { name:"桃園家人的新聞台", desc:"平鎮・內壢・龍岡・中壢・楊梅・青埔優先，每日更新", url:"https://littlebau.github.io/taoyuan-events/" },
     { name:"桃園新店探索雷達", desc:"週末帶家人去的新咖啡廳和餐廳，可訂位標示", url:"https://littlebau.github.io/taoyuan-weekend/" },
@@ -117,11 +115,11 @@ const BOARD = [
     { name:"桃園圖書館每月新書精選", desc:"每月新進小說，AI 篩選後分類推薦", url:"https://littlebau.github.io/typl-new-novels/" },
     { name:"小說與戲劇推薦清單", desc:"好看的小說和戲劇，依分數排好", url:"https://muse.ai/s/xiao-shuo-yu-xi-ju-tui-jian-d1b07f00-xwxr7k1cxfxq7ta/Woip16ANr9JWC4rimXRE9zBRXkFWoaXipvdFQ0IotTI" },
   ]},
-  { group:"旅遊", accent:"#b98f5e", sites:[
-    { name:"林北旅遊", desc:"我們家的旅遊相簿、遊記和影片", url:"https://linbei-travel.vercel.app/?token=ilovefamily" },
-  ]},
   { group:"其他", accent:"#6ea3ba", sites:[
     { name:"Muse 經驗分享", desc:"我都用 Muse 做什麼？真實經驗分享", url:"https://littlebau.github.io/muse-guide/" },
+  ]},
+  { group:"出遊活動的天氣追蹤", accent:"#6ea3ba", sites:[
+    { name:"奇萊南華天氣", desc:"登山四天，春陽、天池、奇萊南峰", url:"https://littlebau.github.io/qilai-weather/" },
   ]},
 ];
 
