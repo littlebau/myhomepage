@@ -105,6 +105,7 @@
 // 新分類就複製一整組 { group, accent, sites }，按鈕會自動多一個。
 // 規則（2026-12-17 使用者指定）：未來活動天氣追蹤網站都放「出遊活動的天氣追蹤」分類，
 // 且該分類放最後；平常天氣用 App 看就好，不放入口網站。
+// 「其他」分類不用放（2026-12-17 使用者指定），Muse 經驗分享不進入口網站。
 // 這是家人版：不放旅遊（照片、遊記、影片較私人），旅遊只在自己版 me/。
 const BOARD = [
   { group:"吃喝玩樂", accent:"#cf8f8f", sites:[
@@ -114,9 +115,6 @@ const BOARD = [
   { group:"閱讀", accent:"#7d9b6a", sites:[
     { name:"桃園圖書館每月新書精選", desc:"每月新進小說，AI 篩選後分類推薦", url:"https://littlebau.github.io/typl-new-novels/" },
     { name:"小說與戲劇推薦清單", desc:"好看的小說和戲劇，依分數排好", url:"https://muse.ai/s/xiao-shuo-yu-xi-ju-tui-jian-d1b07f00-xwxr7k1cxfxq7ta/Woip16ANr9JWC4rimXRE9zBRXkFWoaXipvdFQ0IotTI" },
-  ]},
-  { group:"其他", accent:"#6ea3ba", sites:[
-    { name:"Muse 經驗分享", desc:"我都用 Muse 做什麼？真實經驗分享", url:"https://littlebau.github.io/muse-guide/" },
   ]},
   { group:"出遊活動的天氣追蹤", accent:"#6ea3ba", sites:[
     { name:"奇萊南華天氣", desc:"登山四天，春陽、天池、奇萊南峰", url:"https://littlebau.github.io/qilai-weather/" },
